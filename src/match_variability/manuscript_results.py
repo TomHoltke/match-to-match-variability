@@ -10,7 +10,8 @@ Produces the outputs that go into the manuscript:
     Table S3  — Per-metric Tukey HSD contrasts vs CM (supplement)
 
 Everything is written to ``results/manuscript/``:
-    Figure1_forest_position_vs_CM.png   (1200 dpi)
+    Figure1_forest_position_vs_CM.png   (1200 dpi; embedded in the Word file)
+    Figure1_forest_position_vs_CM.tif   (1200 dpi, RGB, LZW; for journal submission)
     Table1.csv  TableS1.csv  TableS2.csv  TableS3.csv
     Manuscript_tables_and_figure.docx
     Statistical_output.txt   (also printed: cohort, all descriptives, full model
@@ -39,6 +40,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
+from PIL import Image
 from scipy import stats as sps
 from statsmodels.formula.api import mixedlm
 from statsmodels.stats.multicomp import pairwise_tukeyhsd
@@ -661,7 +663,15 @@ def run() -> None:
     fig_png = OUT / "Figure1_forest_position_vs_CM.png"
     fig.savefig(fig_png, dpi=1200, bbox_inches="tight", metadata={"Software": None})
     plt.close(fig)
-    print("Saved Figure 1 (png 1200 dpi)")
+    # Journal version: same pixels as the PNG, RGB (no alpha), LZW-compressed TIFF
+    fig_tif = OUT / "Figure1_forest_position_vs_CM.tif"
+    # Our own 100-megapixel PNG trips Pillow's large-image guard: not a risk here
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", Image.DecompressionBombWarning)
+        im = Image.open(fig_png)
+    with im:
+        im.convert("RGB").save(fig_tif, dpi=(1200, 1200), compression="tiff_lzw")
+    print("Saved Figure 1 (png + tif, 1200 dpi)")
 
     # ----- Word document -----
     doc = Document()

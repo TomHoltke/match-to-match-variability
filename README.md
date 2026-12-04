@@ -53,7 +53,8 @@ is not active: run the `activate` line of step 2 again in each new terminal
 | Manuscript | File in `results/manuscript/` | Made by |
 |---|---|---|
 | Results, first paragraph (cohort: 146 players, 3,458 player-match observations, 280 matches, matches per player, playing time) | printed to the screen | `s05_manuscript_results.py` |
-| **Table 1**: CV% per metric, difference vs total distance | `Table1.csv` | `s05_manuscript_results.py` |
+| **Table 1**: definitions of the 19 metrics | (text; implemented as in `docs/tracking_pipeline.md`) | step 2 |
+| **Table 2**: CV% per metric, difference vs total distance | `Table2.csv` | `s05_manuscript_results.py` |
 | **Figure 1**: position contrasts vs central midfielders | `Figure1_forest_position_vs_CM.png` (in the Word file), `Figure1_forest_position_vs_CM.tif` (1200 dpi, for submission) | `s05_manuscript_results.py` |
 | **Table S1**: descriptives and CV% per position | `TableS1.csv` | `s05_manuscript_results.py` |
 | **Table S2**: mixed-model fit and likelihood-ratio tests | `TableS2.csv` | `s05_manuscript_results.py` |
@@ -129,7 +130,7 @@ tables.
    - M1: `CV% ~ Metric`; M2: `+ Position`; M3: `+ Metric × Position`.
    - Reference categories: total distance (Metric) and CM (Position).
    - Coefficients, 95% CI, p-values, variance components and ICC from REML fits
-     (Table 1, Table S2).
+     (Table 2, Table S2).
    - Log-likelihoods and likelihood-ratio tests from maximum-likelihood (ML) fits
      of the same models, because REML likelihoods cannot be compared between
      models with different fixed effects (Table S2).

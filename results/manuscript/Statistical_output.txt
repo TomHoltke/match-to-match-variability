@@ -253,7 +253,7 @@ Mean sprint dist (m)    CF  15   22.339  6.44527  13.0334  20.6502 40.5369
 3. LINEAR MIXED-EFFECTS MODELS (statsmodels MixedLM, random intercept per player)
 ====================================================================================================
 Reference levels: metric = TD (total_distance_per_90), position = CM.
-REML fits give the estimates, variance components and ICC (Table 1, Table S2);
+REML fits give the estimates, variance components and ICC (Table 2, Table S2);
 ML fits give the log-likelihoods for the likelihood-ratio tests (Table S2).
 
 ----------------------------------------------------------------------------------------------------

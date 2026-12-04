@@ -13,7 +13,7 @@ from match_variability import cleaning, config, manuscript_results
 
 DATA_FILES = ["match_player_features_clean.csv", "player_season_summary.csv",
               "player_season_summary_no_gk.csv"]
-TABLES = ["Table1.csv", "TableS1.csv", "TableS2.csv", "TableS3.csv"]
+TABLES = ["Table2.csv", "TableS1.csv", "TableS2.csv", "TableS3.csv"]
 
 
 @pytest.fixture(scope="module")

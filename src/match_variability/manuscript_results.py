@@ -3,7 +3,8 @@ Final manuscript results.
 
 Produces the outputs that go into the manuscript:
 
-    Table 1   — Within-player CV% for the 19 metrics (main text)
+    Table 2   — Within-player CV% for the 19 metrics (main text; Table 1 of the
+                manuscript defines the metrics and is not produced here)
     Figure 1  — Forest plot of per-metric position contrasts vs CM (main text)
     Table S1  — Player-season descriptives + CV% per position (supplement)
     Table S2  — Linear mixed-model fit & likelihood-ratio comparison (supplement)
@@ -12,7 +13,7 @@ Produces the outputs that go into the manuscript:
 Everything is written to ``results/manuscript/``:
     Figure1_forest_position_vs_CM.png   (1200 dpi; embedded in the Word file)
     Figure1_forest_position_vs_CM.tif   (1200 dpi, RGB, LZW; for journal submission)
-    Table1.csv  TableS1.csv  TableS2.csv  TableS3.csv
+    Table2.csv  TableS1.csv  TableS2.csv  TableS3.csv
     Manuscript_tables_and_figure.docx
     Statistical_output.txt   (also printed: cohort, all descriptives, full model
                               output, likelihood-ratio tests and all Tukey pairs,
@@ -74,25 +75,26 @@ METRICS = [
     ("Running volume",      "high_speed_running_distance_per_90", "HSRD",             "HSRD (m)",              0),
     ("Running volume",      "sprinting_distance_per_90",          "SpD",              "SpD (m)",               0),
     ("Running volume",      "n_sprints_per_90",                   "Sp-count",         "Sp-count (n)",          1),
-    ("Change of Direction", "CoD_low_per_90",                     "CoD-low",          "CoD-low (n)",           1),
-    ("Change of Direction", "CoD_medium_per_90",                  "CoD-med",          "CoD-med (n)",           1),
-    ("Change of Direction", "CoD_high_per_90",                    "CoD-high",         "CoD-high (n)",          1),
-    ("Change of Direction", "CoD_total_per_90",                   "CoD-total",        "CoD-total (n)",         1),
-    ("Acc-Dec counts",      "n_acc_3_per_90",                     "Acc-count",        "Acc-count (n)",         0),
-    ("Acc-Dec counts",      "n_dec_3_per_90",                     "Dec-count",        "Dec-count (n)",         0),
-    ("Acc-Dec counts",      "dist_acc_3_m_per_90",                "Acc-dist",         "Acc-dist (m)",          0),
-    ("Acc-Dec counts",      "dist_dec_3_m_per_90",                "Dec-dist",         "Dec-dist (m)",          0),
-    ("Acc-Dec magnitudes",  "mean_acc_magnitude_ms2",            "Acc-avg",          "Acc-avg (m·s⁻²)",       2),
-    ("Acc-Dec magnitudes",  "mean_dec_magnitude_ms2",            "Dec-avg",          "Dec-avg (m·s⁻²)",       2),
-    ("Acc-Dec magnitudes",  "peak_acc_ms2",                      "Acc-peak",         "Acc-peak (m·s⁻²)",      2),
-    ("Acc-Dec magnitudes",  "peak_dec_ms2",                      "Dec-peak",         "Dec-peak (m·s⁻²)",      2),
+    ("Change of direction", "CoD_low_per_90",                     "CoD-low",          "CoD-low (n)",           1),
+    ("Change of direction", "CoD_medium_per_90",                  "CoD-med",          "CoD-med (n)",           1),
+    ("Change of direction", "CoD_high_per_90",                    "CoD-high",         "CoD-high (n)",          1),
+    ("Change of direction", "CoD_total_per_90",                   "CoD-total",        "CoD-total (n)",         1),
+    ("Acceleration-deceleration counts and distances", "n_acc_3_per_90",                     "Acc-count",        "Acc-count (n)",         0),
+    ("Acceleration-deceleration counts and distances", "n_dec_3_per_90",                     "Dec-count",        "Dec-count (n)",         0),
+    ("Acceleration-deceleration counts and distances", "dist_acc_3_m_per_90",                "Acc-dist",         "Acc-dist (m)",          0),
+    ("Acceleration-deceleration counts and distances", "dist_dec_3_m_per_90",                "Dec-dist",         "Dec-dist (m)",          0),
+    ("Acceleration-deceleration magnitudes", "mean_acc_magnitude_ms2",            "Acc-avg",          "Acc-avg (m·s⁻²)",       2),
+    ("Acceleration-deceleration magnitudes", "mean_dec_magnitude_ms2",            "Dec-avg",          "Dec-avg (m·s⁻²)",       2),
+    ("Acceleration-deceleration magnitudes", "peak_acc_ms2",                      "Acc-peak",         "Acc-peak (m·s⁻²)",      2),
+    ("Acceleration-deceleration magnitudes", "peak_dec_ms2",                      "Dec-peak",         "Dec-peak (m·s⁻²)",      2),
     ("Sprint magnitudes",   "mean_sprint_dist_m",                "Mean sprint dist", "Mean sprint dist (m)",  2),
     ("Sprint magnitudes",   "mean_sprint_duration_s",            "Mean sprint dur",  "Mean sprint dur (s)",   2),
     ("Sprint magnitudes",   "peak_speed_ms",                     "Peak speed",       "Peak speed (m·s⁻¹)",    2),
 ]
 RAW_ORDER = [m[1] for m in METRICS]
-FAMILY_ORDER = ["Running volume", "Change of Direction", "Acc-Dec counts",
-                "Acc-Dec magnitudes", "Sprint magnitudes"]
+FAMILY_ORDER = ["Running volume", "Change of direction",
+                "Acceleration-deceleration counts and distances",
+                "Acceleration-deceleration magnitudes", "Sprint magnitudes"]
 FIG_LABELS = [m[2] for m in METRICS]
 FAMILY_OF = {m[2]: m[0] for m in METRICS}
 
@@ -364,7 +366,7 @@ def statistical_report(df, obs, n_matches, fits, lrts, tukey_objs):
     # ---- 3. Mixed models ----
     _section(L, "3. LINEAR MIXED-EFFECTS MODELS (statsmodels MixedLM, random intercept per player)")
     L.append("Reference levels: metric = TD (total_distance_per_90), position = CM.")
-    L.append("REML fits give the estimates, variance components and ICC (Table 1, Table S2);")
+    L.append("REML fits give the estimates, variance components and ICC (Table 2, Table S2);")
     L.append("ML fits give the log-likelihoods for the likelihood-ratio tests (Table S2).")
     for label, m in fits.items():
         vp, vr, icc = model_var(m)
@@ -450,7 +452,7 @@ def run() -> None:
 
     # ----- Models 1-3 -----
     # [REVIEW FIX 2026-10-16] Each model is fitted twice:
-    #   m*    — REML (statsmodels default): variance components, ICC, Table 1 β/CI/p
+    #   m*    — REML (statsmodels default): variance components, ICC, Table 2 β/CI/p
     #   m*_ml — ML (reml=False): log-likelihood and likelihood-ratio tests (Table S2)
     # Previously the LRTs compared REML fits, which is invalid for models that
     # differ in their fixed effects.
@@ -517,12 +519,12 @@ def run() -> None:
                                 "ci_l": t["lo"], "ci_h": t["hi"], "p": t["p"], "sig": t["sig"]})
     forest = pd.DataFrame(forest_rows)
 
-    # ----- Table 1 -----
-    T1_COLS = ["Metric", "Player-season mean ± SD", "CV% mean ± SD (range)",
+    # ----- Table 2 -----
+    T2_COLS = ["Metric", "Player-season mean ± SD", "CV% mean ± SD (range)",
                "ΔCV% vs TD [95% CI] (β)", "p-value"]
-    t1_rows = []
+    t2_rows = []
     for fam in FAMILY_ORDER:
-        t1_rows.append({"kind": "family", "cells": [fam, "", "", "", ""]})
+        t2_rows.append({"kind": "family", "cells": [fam, "", "", "", ""]})
         for _, raw, fig_lab, tab_lab, dp in [m for m in METRICS if m[0] == fam]:
             mean_col, cv_col = f"{raw}_mean", f"{raw}_cv"
             if raw == "total_distance_per_90":
@@ -532,7 +534,7 @@ def run() -> None:
                 b = m1.params[term]; lo, hi = m1_ci.loc[term].values
                 beta_str = f"{b:.1f} [{lo:.1f}, {hi:.1f}]"
                 p_str = fmt_p(m1.pvalues[term])
-            t1_rows.append({"kind": "data", "cells": [
+            t2_rows.append({"kind": "data", "cells": [
                 tab_lab, msd(df[mean_col], dp), msd_range(df[cv_col], 1), beta_str, p_str]})
 
     # ----- Table S1 -----
@@ -590,10 +592,10 @@ def run() -> None:
             s3_rows.append({"kind": "data", "cells": cells})
 
     # ----- Tables as CSV (utf-8 with BOM so Excel shows ±, Δ and χ correctly) -----
-    for name, cols, rows in [("Table1", T1_COLS, t1_rows), ("TableS1", S1_COLS, s1_rows),
+    for name, cols, rows in [("Table2", T2_COLS, t2_rows), ("TableS1", S1_COLS, s1_rows),
                              ("TableS2", S2_COLS, s2_rows), ("TableS3", S3_COLS, s3_rows)]:
         rows_to_df(cols, rows).to_csv(OUT / f"{name}.csv", index=False, encoding="utf-8-sig")
-    print("Saved tables: Table1, TableS1, TableS2, TableS3 (.csv)")
+    print("Saved tables: Table2, TableS1, TableS2, TableS3 (.csv)")
 
     # ----- Figure 1 -----
     plt.rcParams.update({
@@ -640,7 +642,8 @@ def run() -> None:
     for fam, first, last in fam_blocks:
         ax.plot([LINE_X, LINE_X], [first - 0.42, last + 0.42], transform=trans,
                 color="#777", lw=1.2, clip_on=False, zorder=1)
-        ax.text(TEXT_X, (first + last) / 2, fam, transform=trans, rotation=90,
+        label = fam.replace("deceleration ", "deceleration\n")  # two lines: fits the block
+        ax.text(TEXT_X, (first + last) / 2, label, transform=trans, rotation=90,
                 va="center", ha="center", fontsize=10, color="#444", clip_on=False)
 
     # Legend keys drawn like the plot marks: a CI bar in the same colour as the dot
@@ -682,10 +685,10 @@ def run() -> None:
     doc.styles["Normal"].font.name = "Times New Roman"
     doc.styles["Normal"].font.size = Pt(11)
 
-    add_caption(doc, "Table 1.",
+    add_caption(doc, "Table 2.",
                 f"Within-player CV% for the {len(METRICS)} metrics. Player-season mean ± SD in raw "
                 f"units; CV% across each player's matches; n = {n_players} players.")
-    add_table(doc, T1_COLS, t1_rows, [1.55, 1.45, 1.65, 1.55, 0.55])
+    add_table(doc, T2_COLS, t2_rows, [1.55, 1.45, 1.65, 1.55, 0.55])
     add_footnote(doc, "TD, total distance; HSRD, high-speed running distance; SpD, sprint distance; "
                       "CoD, change of direction; Acc/Dec, acceleration/deceleration; "
                       "CI, confidence interval.")

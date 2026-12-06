@@ -714,7 +714,7 @@ def run() -> None:
 
     add_caption(doc, "Table S1.",
                 "Player-season descriptives and within-player match-to-match coefficient of variation "
-                f"(CV%) for each of the {len(METRICS)} physical-demand metrics per playing position. "
+                f"(CV%) for each of the {len(METRICS)} physical match load metrics per playing position. "
                 "Panel A reports player-season means ± SD in the metric's raw unit; panel B reports "
                 "within-player CV% mean ± SD (range). Sample sizes per position were "
                 f"CM n = {pos_n['CM']}, CB n = {pos_n['CB']}, FB n = {pos_n['FB']}, "

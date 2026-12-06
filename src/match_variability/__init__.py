@@ -1,1 +1,1 @@
-"""Match-to-match variability of physical-demand metrics in professional football."""
+"""Match-to-match variability of physical match load metrics in professional football."""

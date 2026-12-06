@@ -12,7 +12,7 @@ Gualtieri et al., 2023; Cotteret et al., 2025):
     - Exit: speed falls below the hysteresis threshold of 24.0 km/h (6.67 m/s).
       The hysteresis band avoids splitting one effort into multiple events when
       speed briefly dips below the threshold.
-    - Minimum distance: 1 m while above threshold (Linke et al., 2018/2020).
+    - Minimum distance: 1 m covered by the effort (entry to exit) (Linke et al., 2018/2020).
 
 V3 kinematics: ``{player}_velocity`` is derived from 1 Hz Butterworth-
 filtered positions via central differences (no additional velocity filter).
@@ -57,7 +57,7 @@ import pandas as pd
 # =============================================================================
 SPRINT_THRESHOLD_MS  = 7.0          # 25.2 km/h  — entry threshold
 SPRINT_HYSTERESIS_MS = 6.667        # 24.0 km/h  — exit (hysteresis) threshold
-MIN_SPRINT_DIST_M    = 1.0          # minimum distance above threshold to count
+MIN_SPRINT_DIST_M    = 1.0          # minimum distance of the effort (entry to exit) to count
 
 
 # =============================================================================
@@ -80,7 +80,7 @@ def _detect_sprint_efforts(
     fps        : sampling rate in Hz.
     threshold  : entry speed (m/s).
     hysteresis : exit speed (m/s) — must be <= threshold.
-    min_dist_m : minimum distance covered above threshold for a valid effort.
+    min_dist_m : minimum distance covered by the effort (entry to exit) for a valid effort.
 
     Returns
     -------
@@ -257,7 +257,7 @@ def compute_sprint_features(
     game           : DataBallPy game object (output of ``get_saved_game``).
     threshold_ms   : entry speed threshold in m/s (default 7.0 = 25.2 km/h).
     hysteresis_ms  : exit speed threshold in m/s (default 6.667 = 24.0 km/h).
-    min_dist_m     : minimum distance above threshold for a valid sprint (m).
+    min_dist_m     : minimum distance of the effort (entry to exit) for a valid sprint (m).
 
     Returns
     -------

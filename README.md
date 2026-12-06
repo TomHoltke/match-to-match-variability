@@ -1,8 +1,8 @@
-# Match-to-match variability of physical-demand metrics in professional football
+# Match-to-match variability of physical match load metrics in professional football
 
 Code and data to reproduce every table and figure of the manuscript on
 **within-player, match-to-match variability (coefficient of variation, CV%)**
-of 19 physical-match load metrics from optical tracking data, and how that
+of 19 physical match load metrics from optical tracking data, and how that
 variability differs between playing positions.
 
 **In short:** install the packages, run two scripts, and the results in
@@ -52,7 +52,7 @@ is not active: run the `activate` line of step 2 again in each new terminal
 
 | Manuscript | File in `results/manuscript/` | Made by |
 |---|---|---|
-| Results, first paragraph (cohort: 146 players, 3,458 player-match observations, 280 matches, matches per player, playing time) | printed to the screen | `s05_manuscript_results.py` |
+| Methods, Participants (cohort: 165 eligible players, 146 modelled, 3,458 player-match observations, 280 matches, matches per player, playing time) | printed to the screen | `s05_manuscript_results.py` |
 | **Table 1**: definitions of the 19 metrics | (text; implemented as in `docs/tracking_pipeline.md`) | step 2 |
 | **Table 2**: CV% per metric, difference vs total distance | `Table2.csv` | `s05_manuscript_results.py` |
 | **Figure 1**: position contrasts vs central midfielders | `Figure1_forest_position_vs_CM.png` (in the Word file), `Figure1_forest_position_vs_CM.tif` (1200 dpi, for submission), `Figure1_forest_position_vs_CM.pdf` (vector, sharp at any zoom) | `s05_manuscript_results.py` |

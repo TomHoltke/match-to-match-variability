@@ -1,4 +1,4 @@
-"""From raw optical tracking data to one row of physical-demand metrics per player per match.
+"""From raw optical tracking data to one row of physical match load metrics per player per match.
 
 Used by scripts/1_tracking_pipeline only. These steps need the raw tracking
 data, which are not shared with this repository (see README, "Tracking

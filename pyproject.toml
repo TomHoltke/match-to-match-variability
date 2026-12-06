@@ -1,7 +1,7 @@
 [project]
 name = "match-variability"
 version = "1.0.0"
-description = "Match-to-match variability of physical-demand metrics in professional football: code and data to reproduce the manuscript"
+description = "Match-to-match variability of physical match load metrics in professional football: code and data to reproduce the manuscript"
 authors = [{ name = "Tom Höltke" }]
 license = "MIT"
 readme = "README.md"

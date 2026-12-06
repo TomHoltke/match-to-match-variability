@@ -36,7 +36,7 @@ per-90 version. Speeds in m/s, accelerations in m/s², distances in m.
 | `n_hi_acc_standing`, `_trotting`, `_jogging`, `_running`, `n_acc_SP` | high-intensity accelerations with speed-dependent thresholds, and their sum | (not reported) |
 | `mean_acc_magnitude_ms2`, `mean_dec_magnitude_ms2` | mean over all acceleration (deceleration) events of the peak value reached in each event | Acc-avg, Dec-avg |
 | `peak_acc_ms2`, `peak_dec_ms2` | largest acceleration and deceleration in the match | Acc-peak, Dec-peak |
-| `n_sprints` | sprint efforts (above 7.0 m/s, exit below 6.67 m/s, at least 1 m above threshold) | Sp-count |
+| `n_sprints` | sprint efforts (start at 7.0 m/s, end below 6.67 m/s; efforts covering less than 1 m discarded) | Sp-count |
 | `sprint_distance_m` | distance covered during sprint efforts | (not reported; SpD uses `sprinting_distance`) |
 | `mean_sprint_dist_m`, `mean_sprint_duration_s` | mean distance and duration per sprint effort | Mean sprint dist, Mean sprint dur |
 | `mean_peak_speed_ms`, `max_peak_speed_ms` | mean and highest peak speed over the sprint efforts | (not reported) |

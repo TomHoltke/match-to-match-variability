@@ -13,6 +13,7 @@ Produces the outputs that go into the manuscript:
 Everything is written to ``results/manuscript/``:
     Figure1_forest_position_vs_CM.png   (1200 dpi; embedded in the Word file)
     Figure1_forest_position_vs_CM.tif   (1200 dpi, RGB, LZW; for journal submission)
+    Figure1_forest_position_vs_CM.pdf   (vector: sharp at any zoom, for viewing)
     Table2.csv  TableS1.csv  TableS2.csv  TableS3.csv
     Manuscript_tables_and_figure.docx
     Statistical_output.txt   (also printed: cohort, all descriptives, full model
@@ -665,6 +666,10 @@ def run() -> None:
     plt.subplots_adjust(left=0.30)
     fig_png = OUT / "Figure1_forest_position_vs_CM.png"
     fig.savefig(fig_png, dpi=1200, bbox_inches="tight", metadata={"Software": None})
+    # Vector version: sharp at any zoom (pixel viewers blur the 100-megapixel PNG/TIFF).
+    # No creation date or producer, so a rerun gives an identical file.
+    fig.savefig(OUT / "Figure1_forest_position_vs_CM.pdf", bbox_inches="tight",
+                metadata={"CreationDate": None, "Producer": None, "Creator": None})
     plt.close(fig)
     # Journal version: same pixels as the PNG, RGB (no alpha), LZW-compressed TIFF
     fig_tif = OUT / "Figure1_forest_position_vs_CM.tif"
@@ -674,7 +679,7 @@ def run() -> None:
         im = Image.open(fig_png)
     with im:
         im.convert("RGB").save(fig_tif, dpi=(1200, 1200), compression="tiff_lzw")
-    print("Saved Figure 1 (png + tif, 1200 dpi)")
+    print("Saved Figure 1 (png + tif 1200 dpi, vector pdf)")
 
     # ----- Word document -----
     doc = Document()

@@ -55,7 +55,7 @@ is not active: run the `activate` line of step 2 again in each new terminal
 | Results, first paragraph (cohort: 146 players, 3,458 player-match observations, 280 matches, matches per player, playing time) | printed to the screen | `s05_manuscript_results.py` |
 | **Table 1**: definitions of the 19 metrics | (text; implemented as in `docs/tracking_pipeline.md`) | step 2 |
 | **Table 2**: CV% per metric, difference vs total distance | `Table2.csv` | `s05_manuscript_results.py` |
-| **Figure 1**: position contrasts vs central midfielders | `Figure1_forest_position_vs_CM.png` (in the Word file), `Figure1_forest_position_vs_CM.tif` (1200 dpi, for submission) | `s05_manuscript_results.py` |
+| **Figure 1**: position contrasts vs central midfielders | `Figure1_forest_position_vs_CM.png` (in the Word file), `Figure1_forest_position_vs_CM.tif` (1200 dpi, for submission), `Figure1_forest_position_vs_CM.pdf` (vector, sharp at any zoom) | `s05_manuscript_results.py` |
 | **Table S1**: descriptives and CV% per position | `TableS1.csv` | `s05_manuscript_results.py` |
 | **Table S2**: mixed-model fit and likelihood-ratio tests | `TableS2.csv` | `s05_manuscript_results.py` |
 | **Table S3**: Tukey contrasts per metric (the numbers in Figure 1) | `TableS3.csv` | `s05_manuscript_results.py` |
